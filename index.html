@@ -118,6 +118,46 @@
   .toma dt { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-deep); }
   .toma dd { margin: 2px 0 0; color: var(--ash); }
 
+  /* El recorrido */
+  .recorrido { background: var(--cream); }
+  .rec-aviso { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: center; background: #141414; color: #fff; border-radius: 24px; padding: 26px 28px; }
+  .rec-aviso p { color: rgba(255,255,255,.82); max-width: 62ch; }
+  .rec-aviso b { color: #fff; }
+  .rec-aviso .btn { background: var(--butter); color: var(--ink); white-space: nowrap; }
+  .rec-h { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 64px 0 22px; }
+  .pasos { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .paso { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 14px; }
+  .paso img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; }
+  .paso .sin-img { aspect-ratio: 16 / 9; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #fbf3fb, var(--cream)); font-family: var(--display); font-style: italic; font-size: 1.3rem; color: var(--teal-deep); }
+  .paso .t { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--teal); color: var(--ink); font-size: .78rem; font-weight: 700; }
+  .paso h4 { font-family: var(--display); font-weight: 400; font-size: 1.35rem; margin: 8px 0 6px; }
+  .paso p { color: var(--ash); padding-right: 12px; }
+  .ref { margin-top: 12px; font-size: .86rem; color: var(--ash); }
+  .tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .tarjeta { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; }
+  .tarjeta h4 { font-size: 1.05rem; margin: 0 0 6px; font-weight: 700; }
+  .tarjeta p { color: var(--ash); }
+  .tarjeta p + p { margin-top: 8px; }
+  .tarjeta .ej { font-size: .95rem; padding: 10px 14px; border-radius: 12px; background: var(--cream); color: var(--ink); }
+  .sino { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sino > div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; }
+  .sino h4 { font-size: 1.05rem; margin: 0 0 12px; font-weight: 700; }
+  .sino ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .sino li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; color: var(--ash); }
+  .sino li::before { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
+  .sino .si li::before { content: '✓'; background: var(--teal); color: var(--ink); }
+  .sino .no li::before { content: '✕'; background: var(--pink); color: var(--ink); }
+  .control { margin-top: 64px; background: var(--teal-deep); color: #fff; border-radius: 24px; padding: 28px; }
+  .control h4 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; margin: 0 0 10px; }
+  .control p { color: rgba(255,255,255,.88); max-width: 70ch; }
+  @media (max-width: 760px) {
+    .rec-aviso { grid-template-columns: 1fr; }
+    .paso { grid-template-columns: 1fr; gap: 14px; }
+    .paso p { padding: 0 6px 6px; }
+    .paso > div { padding: 0 6px; }
+    .tarjetas, .sino { grid-template-columns: 1fr; }
+  }
+
   /* Resumen */
   .resumen { background: var(--teal-deep); color: #fff; }
   .resumen .kicker { color: var(--butter); }
@@ -181,6 +221,7 @@
     <div class="ctas">
       <a class="btn" href="https://guzel-web.mflowsuite.com" target="_blank" rel="noopener">Ver la web de prueba →</a>
       <a class="btn ghost" href="#tomas">Ir a las tomas ↓</a>
+      <a class="btn ghost" href="#recorrido">El recorrido ↓</a>
     </div>
   </div>
 </header>
@@ -240,7 +281,7 @@
       <div class="rulec reveal"><h3>Cada toma en horizontal y en vertical</h3><p>Las dos filmadas, no una recortada de la otra. <b>Por qué:</b> compu y celular tienen cada uno su encuadre, y así ninguno pierde imagen.</p></div>
       <div class="rulec reveal"><h3>4K, a 50 o 60 cuadros por segundo</h3><p><b>Por qué:</b> la web pasa los videos en cámara lenta. Con esos cuadros la cámara lenta es real y se ve suave.</p></div>
       <div class="rulec reveal"><h3>Tomas continuas de 10 a 15 segundos</h3><p>Sin cortes adentro. <b>Por qué:</b> de cada toma elijo el mejor tramo y lo dejo en loop, sin saltos.</p></div>
-      <div class="rulec reveal"><h3>Cámara quieta o con movimiento muy suave</h3><p>Trípode o estabilizador. <b>Por qué:</b> un movimiento brusco, repetido en loop y en cámara lenta, marea.</p></div>
+      <div class="rulec reveal"><h3>Cámara quieta o con movimiento muy suave</h3><p>Trípode o estabilizador. La única excepción es <a href="#recorrido">El recorrido</a>, que tiene sus propias reglas. <b>Por qué:</b> un movimiento brusco, repetido en loop y en cámara lenta, marea.</p></div>
       <div class="rulec reveal"><h3>Sin textos, logos ni música</h3><p><b>Por qué:</b> la web pone sus propios títulos y botones encima, y cualquier letra del video queda cortada o tapada.</p></div>
       <div class="rulec reveal"><h3>Un tercio del cuadro libre</h3><p>Sin cara ni acción en esa zona. <b>Por qué:</b> ahí va el texto de la web. Más abajo está el dibujo de dónde cae.</p></div>
       <div class="rulec reveal"><h3>El servicio en foco y nadie mirando a cámara</h3><p><b>Por qué:</b> lo que vende es ver el hilo, la pinza o el producto trabajando. Una cara posando no muestra el servicio.</p></div>
@@ -278,7 +319,7 @@
       <article class="toma reveal">
         <div class="shot"><img src="img/entrada-d.webp" alt="Escena actual: entrada al local" loading="lazy"><span>Así se ve hoy</span></div>
         <div class="body"><h3>Entrada</h3><dl>
-          <div><dt>Qué filmar</dt><dd>Una clienta entrando al local, con la fachada y el logo a la vista.</dd></div>
+          <div><dt>Qué filmar</dt><dd>Ahora es <a href="#recorrido"><b>El recorrido</b></a>: de la vereda al sillón, en una sola toma. Tiene su propia explicación, más abajo.</dd></div>
           <div><dt>Para qué</dt><dd>Es la primera escena: la web se abre por la ceja del logo y aparece esto.</dd></div>
         </dl></div>
       </article>
@@ -335,6 +376,87 @@
   </div>
 </section>
 
+<section class="recorrido" id="recorrido">
+  <div class="wrap">
+    <p class="kicker reveal">La toma más importante</p>
+    <div class="rule"></div>
+    <h2 class="reveal">El recorrido: entrar a Guzel con el scroll</h2>
+    <p class="lead reveal" style="margin-top:18px">Esta toma no se reproduce sola. Avanza cuando la persona baja la página y se queda quieta cuando frena: es como entrar al local caminando. Reemplaza a la toma de entrada y es lo primero que se ve de la web.</p>
+    <div class="rec-aviso reveal">
+      <p><b>Por qué tiene reglas propias:</b> cada vez que alguien frena el scroll, ve un cuadro suelto, como si fuera una foto. Si ese cuadro está movido, o hay alguien cruzando o mirando a cámara, se ve mal. La prueba está armada con el reel actual: por eso se ve blanda y con cortes. Con esta toma queda continua y nítida.</p>
+      <a class="btn" href="https://mflowsuite.github.io/guzel-scroll/" target="_blank" rel="noopener">Ver la prueba →</a>
+    </div>
+
+    <h3 class="rec-h reveal">El camino, segundo a segundo</h3>
+    <ol class="pasos">
+      <li class="paso reveal">
+        <img src="img/rec-1.webp" alt="Fachada de Guzel con el cartel" width="720" height="405" loading="lazy">
+        <div><span class="t">0 a 3 segundos</span><h4>La vereda</h4><p>Empezá a grabar a 4 o 5 metros de la puerta, de frente al local. En cuadro tienen que estar el cartel GUZEL entero y la puerta. La cámara se queda quieta 3 segundos y recién ahí empieza a caminar.</p></div>
+      </li>
+      <li class="paso reveal">
+        <img src="img/rec-2.webp" alt="La puerta de Guzel" width="720" height="405" loading="lazy">
+        <div><span class="t">3 a 6 segundos</span><h4>La puerta</h4><p>La puerta tiene que estar abierta de antes: trabada, o sostenida por alguien de adentro que no salga en cuadro. Nadie la abre durante la toma. La cámara pasa por el medio, sin rozar el marco y sin frenar.</p></div>
+      </li>
+      <li class="paso reveal">
+        <img src="img/rec-3.webp" alt="El salón de Guzel" width="720" height="405" loading="lazy">
+        <div><span class="t">6 a 11 segundos</span><h4>El salón</h4><p>Seguí por el pasillo del medio, mirando hacia el fondo. A los costados, el equipo atendiendo en 2 o 3 sillones ocupados. En la foto el salón está vacío: en la toma nueva tiene que haber movimiento.</p></div>
+      </li>
+      <li class="paso reveal">
+        <img src="img/rec-4.webp" alt="Clienta en el sillón" width="720" height="405" loading="lazy">
+        <div><span class="t">11 a 14 segundos</span><h4>El sillón</h4><p>Acercate a un sillón donde una profesional esté haciendo cejas con hilo. Llegá de costado y frená suave a un metro, sin frenar de golpe. La ceja y el hilo tienen que quedar en foco.</p></div>
+      </li>
+      <li class="paso reveal">
+        <div class="sin-img">Quieta</div>
+        <div><span class="t">14 a 17 segundos</span><h4>El final</h4><p>La cámara se queda quieta 3 segundos más en el sillón, con la profesional trabajando, y recién después se corta. Ese cuadro es el último de la película y se ve un buen rato.</p></div>
+      </li>
+    </ol>
+    <p class="ref reveal">Las fotos son de la prueba, para ubicar cada lugar. No son el encuadre ni la calidad que buscamos.</p>
+
+    <h3 class="rec-h reveal">Cómo mover la cámara</h3>
+    <div class="tarjetas">
+      <div class="tarjeta reveal"><h4>Despacio: un paso por segundo</h4><p>Es la mitad de la velocidad de caminar normal. Todo el recorrido dura entre 12 y 15 segundos.</p><p class="ej">Ejemplo: contá «uno mil, dos mil, tres mil» y da un paso por número.</p></div>
+      <div class="tarjeta reveal"><h4>Siempre a la misma velocidad</h4><p>Nunca frenes en el medio ni aceleres. Si hay que girar para llegar al sillón, girá de a poco, en 2 o 3 segundos.</p><p class="ej">Ejemplo: si en la puerta te frenás un segundo, en la web ese tramo se ve trabado.</p></div>
+      <div class="tarjeta reveal"><h4>Con estabilizador, a la altura del pecho</h4><p>Con un gimbal para celular o cámara, siempre a la misma altura: ni subir ni bajar en el camino. En cámara en mano se nota cada paso.</p></div>
+      <div class="tarjeta reveal"><h4>Sin zoom, con el lente principal</h4><p>En celular, el lente 1x. El gran angular (0,5x) deforma los bordes, y el zoom pierde calidad.</p></div>
+      <div class="tarjeta reveal"><h4>La cámara es la clienta</h4><p>Nadie camina delante de la cámara: la que entra es la persona que mira la web.</p><p class="ej">Por qué: si alguien camina adelante, cuando el visitante frena ve una espalda tapando el local. Pasa en la prueba.</p></div>
+      <div class="tarjeta reveal"><h4>Grabá de más</h4><p>Empezá a grabar 3 segundos antes de moverte y cortá 3 segundos después de frenar. Sobra lugar para recortar, y nunca falta.</p></div>
+    </div>
+
+    <h3 class="rec-h reveal">Quién aparece y quién no</h3>
+    <div class="sino">
+      <div class="si reveal"><h4>Sí</h4><ul>
+        <li>El equipo de Guzel con uniforme, atendiendo de verdad.</li>
+        <li>2 o 3 sillones ocupados en el salón. Pueden ser personas del equipo haciendo de clientas.</li>
+        <li>En el sillón del final, una profesional haciendo cejas con hilo.</li>
+        <li>Todos siguen con lo suyo, como si la cámara no estuviera.</li>
+        <li>Plantas, espejos y cuadros como están siempre, todo ordenado.</li>
+      </ul></div>
+      <div class="no reveal"><h4>No</h4><ul>
+        <li>Nadie cruza delante de la cámara ni camina hacia ella.</li>
+        <li>Nadie mira, sonríe ni saluda a cámara.</li>
+        <li>Nadie parado esperando en la entrada o en el pasillo.</li>
+        <li>Nada de celulares en la mano, bolsas o carteras sobre los sillones, ni carteles de papel.</li>
+        <li>En la vereda, ni autos tapando la fachada ni gente pasando: esperá el momento en que esté despejada.</li>
+      </ul></div>
+    </div>
+
+    <h3 class="rec-h reveal">Cómo configurar la cámara</h3>
+    <div class="tarjetas">
+      <div class="tarjeta reveal"><h4>4K a 50 cuadros por segundo</h4><p>Para esta toma, 50 y no 60. Va de la mano con la obturación de al lado.</p></div>
+      <div class="tarjeta reveal"><h4>Obturación 1/100 (o 1/200 si sobra luz)</h4><p>Así cada cuadro sale nítido aunque la cámara se mueva. Además, en Argentina la luz eléctrica es de 50 Hz: con 1/100 o 1/200 las luces LED no parpadean ni hacen rayas.</p></div>
+      <div class="tarjeta reveal"><h4>En iPhone o Android</h4><p>La app de cámara que viene con el teléfono no deja elegir la obturación. Usá la app gratuita Blackmagic Camera, o el modo manual o «Pro» del teléfono.</p></div>
+      <div class="tarjeta reveal"><h4>El color fijo</h4><p>Dejá fijo el balance de blancos, para que el color no cambie al pasar de la vereda al salón.</p></div>
+      <div class="tarjeta reveal"><h4>Luz</h4><p>Todas las luces del local prendidas. Elegí un día nublado, o una hora en que el sol no dé de frente en la vereda. Así no hay un salto fuerte de luz al cruzar la puerta.</p></div>
+      <div class="tarjeta reveal"><h4>Horizontal y vertical, varias veces</h4><p>El recorrido completo en horizontal y después de nuevo en vertical, por el mismo camino y a la misma velocidad. Al menos 3 pasadas de cada uno: después elegimos la mejor.</p></div>
+    </div>
+
+    <div class="control reveal">
+      <h4>Antes de mandarlo: una prueba de un minuto</h4>
+      <p>Abrí el video y pausalo en 5 momentos al azar. Cada pausa tiene que verse como una foto nítida, sin nadie cruzando y sin nadie mirando a cámara. Si alguna sale movida, repetí la pasada más despacio o con más luz.</p>
+    </div>
+  </div>
+</section>
+
 <section class="resumen" id="resumen">
   <div class="wrap">
     <p class="kicker reveal">En resumen</p>
@@ -350,6 +472,7 @@
       <li>Un tercio del cuadro libre</li>
       <li>El servicio en foco</li>
       <li>Luz pareja</li>
+      <li>El recorrido: 50 cuadros y obturación 1/100</li>
     </ul>
     <a class="btn reveal" href="https://guzel-web.mflowsuite.com" target="_blank" rel="noopener">Ver la web de prueba →</a>
     <p class="reveal" style="margin-top:28px;max-width:60ch;color:rgba(255,255,255,.85)">Además de los videos, hay unas preguntas cortas sobre la marca para que las IA recomienden a Guzel. <a href="https://mflowsuite.github.io/guzel-ia/#marketing" style="color:#fff;font-weight:700">Ver las preguntas para marketing →</a></p>
